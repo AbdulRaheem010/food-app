@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ff6b35" />
+    <meta name="description" content="QuickBite - Food delivery Progressive Web App" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>QuickBite | Food Delivery PWA</title>
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand-wrap">
+        <h1>QuickBite</h1>
+        <p>Fast delivery, fresh food</p>
+      </div>
+      <button id="installBtn" class="ghost-btn" hidden>Install App</button>
+    </header>
+
+    <main>
+      <section class="status-pills">
+        <span id="offlineStatus" class="pill online">Online</span>
+        <button id="notifyBtn" class="pill ghost">Enable Notifications</button>
+      </section>
+
+      <section>
+        <h2>Popular Restaurants</h2>
+        <div id="restaurantGrid" class="restaurant-grid"></div>
+      </section>
+
+      <section class="cart-panel">
+        <div class="panel-header">
+          <h2>Your Cart</h2>
+          <span id="cartCount" class="badge">0</span>
+        </div>
+        <ul id="cartItems" class="cart-items"></ul>
+        <div class="cart-footer">
+          <p>Total: <strong id="cartTotal">$0.00</strong></p>
+          <button id="checkoutBtn" class="primary-btn">Checkout</button>
+        </div>
+      </section>
+
+      <section class="tracking-panel">
+        <h2>Order Tracking</h2>
+        <div class="tracker">
+          <div class="progress-line"></div>
+          <div id="trackingSteps" class="steps"></div>
+        </div>
+        <button id="advanceOrderBtn" class="ghost-btn">Advance Order Status</button>
+      </section>
+
+      <section class="notification-ui">
+        <h2>Push Notifications</h2>
+        <div id="notificationPreview" class="notification-card">
+          <h3>🍔 QuickBite Update</h3>
+          <p>Your order is being prepared!</p>
+          <small>Just now</small>
+        </div>
+      </section>
+    </main>
+
+    <template id="restaurantTemplate">
+      <article class="restaurant-card">
+        <div class="image-wrap"><img alt="" loading="lazy" /></div>
+        <div class="card-content">
+          <h3></h3>
+          <p class="meta"></p>
+          <p class="price"></p>
+          <button class="primary-btn add-btn">Add to Cart</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>

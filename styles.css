@@ -1,0 +1,135 @@
+:root {
+  --bg: #0f1115;
+  --surface: #171a21;
+  --surface-alt: #1f2430;
+  --text: #f4f5f7;
+  --muted: #aeb4c0;
+  --primary: #ff6b35;
+  --ok: #16c784;
+  --warn: #ff4d4f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  background: linear-gradient(180deg, #0f1115, #131826);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+main { padding: 1rem; max-width: 1100px; margin: 0 auto; }
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  background: rgba(15,17,21,.9);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #2b3345;
+}
+
+h1, h2, h3, p { margin: 0; }
+h2 { margin-bottom: 0.8rem; }
+section { margin: 1rem 0 1.5rem; }
+
+.status-pills { display: flex; gap: .6rem; flex-wrap: wrap; }
+.pill, .ghost-btn, .primary-btn {
+  border: 1px solid #40495e;
+  background: var(--surface);
+  color: var(--text);
+  padding: .6rem .9rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform .2s ease, background .2s ease;
+}
+.pill:hover, .ghost-btn:hover, .primary-btn:hover { transform: translateY(-2px); }
+.pill.online { border-color: #1f845e; color: var(--ok); }
+.pill.offline { border-color: #a23838; color: var(--warn); }
+.primary-btn { background: var(--primary); border-color: var(--primary); color: #fff; }
+.badge {
+  width: 2rem; height: 2rem; border-radius: 50%;
+  display: grid; place-content: center;
+  background: var(--primary);
+  font-weight: 700;
+}
+
+.restaurant-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: .9rem;
+}
+.restaurant-card {
+  background: var(--surface);
+  border: 1px solid #2f3649;
+  border-radius: 18px;
+  overflow: hidden;
+  animation: fadeInUp .45s ease both;
+}
+.image-wrap img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+.card-content { padding: .8rem; display: grid; gap: .5rem; }
+.meta, .price { color: var(--muted); }
+
+.cart-panel, .tracking-panel, .notification-ui {
+  background: var(--surface-alt);
+  border: 1px solid #333b4f;
+  border-radius: 16px;
+  padding: .95rem;
+}
+.panel-header { display: flex; justify-content: space-between; align-items: center; }
+.cart-items { list-style: none; padding: 0; margin: .8rem 0; display: grid; gap: .5rem; }
+.cart-item {
+  display: flex; justify-content: space-between;
+  background: #212838; padding: .55rem .7rem; border-radius: 10px;
+}
+.cart-footer { display: flex; justify-content: space-between; align-items: center; }
+
+.tracker { position: relative; padding: 1rem 0 0.6rem; }
+.progress-line {
+  position: absolute; top: 1.7rem; left: 10%; right: 10%;
+  height: 4px; background: #394156; border-radius: 999px;
+}
+.steps { display: flex; justify-content: space-between; position: relative; }
+.step {
+  text-align: center; width: 25%;
+  color: var(--muted); font-size: .75rem;
+}
+.dot {
+  width: 16px; height: 16px; margin: 0 auto .4rem;
+  border-radius: 50%; background: #4a536d;
+  transition: transform .3s ease, background .3s ease;
+}
+.step.active .dot { background: var(--ok); transform: scale(1.15); }
+.step.active { color: var(--text); }
+
+.notification-card {
+  margin-top: .5rem;
+  background: #273145;
+  border-left: 4px solid var(--primary);
+  padding: .85rem;
+  border-radius: 10px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.01); }
+}
+
+@media (min-width: 768px) {
+  .restaurant-grid { grid-template-columns: repeat(3, 1fr); }
+  main { padding: 1.2rem; }
+}
